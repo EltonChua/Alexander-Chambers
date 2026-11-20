@@ -1,0 +1,253 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: #eef1f5;
+    color: #1f2937;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header & Nav */
+header {
+    width: 100%;
+    height: 60px;              
+    background-color: #1e293b;
+    color: #fff;
+    padding: 0;                
+    display: flex;
+    align-items: center;       
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+nav {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 32px;
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-decoration: none;
+    color: #fff;
+}
+
+/* Header Logout Button */
+.logout-btn {
+    display: inline-block;
+    background-color: #007BFF;
+    color: #ffffff;
+    text-decoration: none;
+    border: none;
+    padding: 6px 14px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.logout-btn:hover {
+    background-color: #0056b3;
+    color: #ffffff;
+}
+
+/* Main Centered Area */
+.main-content {
+    flex: 1;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+
+/* Card & Header */
+.status-card {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 1150px;
+    padding: 32px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.status-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.status-header h2 {
+    color: #1e293b;
+    font-size: 1.5rem;
+}
+
+.back-link {
+    position: absolute;
+    left: 0;
+    color: #4b5563;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.back-link:hover {
+    color: #007BFF;
+}
+
+.btn-reset {
+    background-color: #64748b;
+}
+
+.btn-reset:hover {
+    background-color: #475569;
+}
+
+/* Scrollable wrapper for 10-column table */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Table styles */
+.status-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.status-table th, .status-table td {
+    border: 1px solid #e2e8f0;
+    padding: 12px;
+    text-align: left;
+    font-size: 0.92rem;
+    white-space: nowrap;
+}
+
+.status-table th {
+    background-color: #007BFF;
+    color: #fff;
+    font-weight: 600;
+}
+
+.status-table tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+/* Status Badges */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge.confirmed {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.badge.pending {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+/* Button styles */
+button {
+    background-color: #007BFF;
+    color: #fff;
+    border: none;
+    text-align: center;
+    padding: 10px 20px;
+    margin: 5px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.print-btn-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.print-btn {
+    background-color: #28a745;
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 600;
+}
+
+.print-btn:hover {
+    background-color: #218838;
+}
+
+/* Footer styles */
+footer {
+    background-color: #1e293b;
+    color: #94a3b8;
+    text-align: center;
+    padding: 16px 30px;
+    font-size: 0.85rem;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 650px) {
+    .status-card {
+        padding: 20px;
+    }
+    .status-header {
+        flex-direction: column;
+        gap: 8px;
+    }
+    .back-link {
+        position: static;
+        align-self: flex-start;
+    }
+    .search-box {
+        flex-direction: column;
+    }
+}
+
+/* Clean Print Layout */
+@media print {
+    header, footer, .search-box, .print-btn-container, .back-link {
+        display: none !important;
+    }
+    body {
+        background-color: #fff;
+    }
+    .status-card {
+        box-shadow: none;
+        padding: 0;
+    }
+}

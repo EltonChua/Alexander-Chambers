@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ms">
+    <head>
+        <title>Pengesahan Tempahan - Firma Guaman Alexander Chambers</title>
+        <meta charset="UTF-8"> 
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="css/confirmation.css">
+    </head>
+    <body>
+        <header>
+            <nav>
+                <h1 class="logo">
+                    <a href="main.html" class="logo">Firma Guaman Alexander Chambers</a>
+                </h1>
+                <a href="main.html" class="nav-btn">Laman Utama</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="receipt-card" id="receipt">
+                <div class="status-header">
+                    <div class="check-icon">✓</div>
+                    <h2>Tempahan Janji Temu Berjaya Dihantar</h2>
+                    <p>Sila simpan nombor rujukan di bawah untuk menyemak status janji temu anda.</p>
+                </div>
+
+                <!-- Auto-generated Reference ID -->
+                <div class="ref-box">
+                    <span>No. Rujukan Tempahan:</span>
+                    <strong id="ref-id">AC-2026-0000</strong>
+                </div>
+
+                <!-- Appointment Summary Table -->
+                <div class="details-list">
+                    <div class="detail-row">
+                        <span class="label">Status Semasa:</span>
+                        <span class="badge-pending">Menunggu Pengesahan</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Nama Penuh:</span>
+                        <span class="value" id="disp-name">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">No. KP / Pasport:</span>
+                        <span class="value" id="disp-ic">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">No. Telefon:</span>
+                        <span class="value" id="disp-phone">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Alamat E-mel:</span>
+                        <span class="value" id="disp-email">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Bidang Guaman:</span>
+                        <span class="value" id="disp-service">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Jenis Pertemuan:</span>
+                        <span class="value" id="disp-mode">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Tarikh & Masa:</span>
+                        <span class="value" id="disp-datetime">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Ringkasan Kes:</span>
+                        <span class="value" id="disp-notes">-</span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons (Hidden when printing) -->
+                <div class="receipt-actions no-print">
+                    <button onclick="window.print()" class="btn btn-outline">Cetak / Simpan Resit (PDF)</button>
+                    <a href="status.html" class="btn">Semak Status Janji Temu</a>
+                    <a href="main.html" class="btn btn-secondary">Kembali ke Laman Utama</a>
+                </div>
+            </div>
+        </main>
+
+        <footer class="no-print">
+            <p>&copy; 2026 Firma Guaman Alexander Chambers. All rights reserved.</p>
+        </footer>
+
+        <script>
+            // 1. Read submitted data from URL parameters
+            const params = new URLSearchParams(window.location.search);
+
+            // Map form values to readable Malay labels
+            const serviceNames = {
+                keluarga: "Undang-Undang Keluarga",
+                hartanah: "Hartanah & Perjanjian (Conveyancing)",
+                sivil: "Litigasi Sivil",
+                jenayah: "Undang-Undang Jenayah",
+                korporat: "Korporat & Perniagaan",
+                pusaka: "Wasiat & Harta Pusaka"
+            };
+
+            const modeNames = {
+                pejabat: "Bersemuka di Pejabat",
+                online: "Dalam Talian (Zoom / Google Meet)"
+            };
+
+            // 2. Generate a random 4-digit Reference ID
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            const refCode = `AC-2026-${randomNum}`;
+            document.getElementById('ref-id').textContent = refCode;
+
+            // 3. Populate the receipt fields
+            const name = params.get('fullname') || 'Tetamu';
+            const ic = params.get('ic_number') || '-';
+            const phone = params.get('phone') || '-';
+            const email = params.get('email') || '-';
+            const serviceKey = params.get('service');
+            const modeKey = params.get('mode');
+            const date = params.get('date') || '-';
+            const time = params.get('time') || '-';
+            const notes = params.get('notes') || '-';
+
+            document.getElementById('disp-name').textContent = name;
+            document.getElementById('disp-ic').textContent = ic;
+            document.getElementById('disp-phone').textContent = phone;
+            document.getElementById('disp-email').textContent = email;
+            document.getElementById('disp-service').textContent = serviceNames[serviceKey] || serviceKey || '-';
+            document.getElementById('disp-mode').textContent = modeNames[modeKey] || modeKey || '-';
+            document.getElementById('disp-datetime').textContent = `${date} (Jam ${time})`;
+            document.getElementById('disp-notes').textContent = notes;
+
+            // 4. Save booking to browser localStorage so status.html can look it up later!
+            if (params.has('fullname')) {
+                const bookings = JSON.parse(localStorage.getItem('ac_bookings') || '[]');
+                bookings.push({
+                    refId: refCode,
+                    name: name,
+                    ic: ic,
+                    service: serviceNames[serviceKey] || serviceKey,
+                    mode: modeNames[modeKey] || modeKey,
+                    date: date,
+                    time: time,
+                    status: 'Menunggu Pengesahan'
+                });
+                localStorage.setItem('ac_bookings', JSON.stringify(bookings));
+            }
+        </script>
+    </body>
+</html>
