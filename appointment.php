@@ -1,0 +1,80 @@
+<?php
+include 'dbcon.php';
+?>
+<!DOCTYPE html>
+<html lang="ms">
+    <head>
+        <title>Tempah Janji Temu - Firma Guaman Alexander Chambers</title>
+        <meta charset="UTF-8"> 
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="css/appointment.css">
+    </head>
+    <body>
+        <header>
+            <nav>
+                <h1 class="logo">
+                    <a href="main.php" class="logo">Firma Guaman Alexander Chambers</a>
+                </h1>
+                <a href="index.php" id="logout" class="logout-btn">Log Keluar</a>
+            </nav>
+        </header>
+
+        <main>
+            <form action="confirmation.php" method="GET" class="appointment-form">
+                <div class="form-header">
+                    <a href="main.php" class="back-link">← Kembali</a>
+                    <h2>Tempah Janji Temu</h2>
+                </div>
+
+                <!-- PELANGGAN Table Fields -->
+                <label for="Nama_Pelanggan">Nama Penuh (Seperti dalam KP)</label>
+                <input type="text" id="Nama_Pelanggan" name="Nama_Pelanggan" placeholder="Contoh: Alfred" required>
+
+                <label for="Kad_Pengenalan">No. Kad Pengenalan</label>
+                <input type="text" id="Kad_Pengenalan" name="Kad_Pengenalan" placeholder="Contoh: 000912070342" maxlength="12" required>
+
+                <label for="Tel_Pelanggan">Nombor Telefon</label>
+                <input type="tel" id="Tel_Pelanggan" name="Tel_Pelanggan" placeholder="Contoh: 0123456789" required>
+
+                <!-- PEGUAM Table Options -->
+                <label for="Kod_Peguam">Pilih Peguam</label>
+                <select id="Kod_Peguam" name="Kod_Peguam" required>
+                    <option value="">-- Sila Pilih Peguam --</option>
+                    <option value="P001">P001 - Kai</option>
+                    <option value="P002">P002 - Ivan</option>
+                    <option value="P003">P003 - Zoe</option>
+                    <option value="P004">P004 - Robert</option>
+                    <option value="P005">P005 - Daniel</option>
+                    <option value="P006">P006 - Lee</option>
+                </select>
+
+                <!-- TEMUJANJI Table Fields -->
+                <label for="Tarikh">Tarikh Pilihan</label>
+                <input type="date" id="Tarikh" name="Tarikh" required>
+
+                <label for="Masa">Slot Masa</label>
+                <select id="Masa" name="Masa" required>
+                    <option value="">-- Sila Pilih Masa --</option>
+                    <option value="0800">0800 (8:00 Pagi)</option>
+                    <option value="0900">0900 (9:00 Pagi)</option>
+                    <option value="1000">1000 (10:00 Pagi)</option>
+                    <option value="1200">1200 (12:00 Tengah Hari)</option>
+                    <option value="1320">1320 (1:20 Petang)</option>
+                    <option value="1400">1400 (2:00 Petang)</option>
+                    <option value="1700">1700 (5:00 Petang)</option>
+                    <option value="1800">1800 (6:00 Petang)</option>
+                </select>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" required> Saya bersetuju maklumat ini diproses mengikut Akta Perlindungan Data Peribadi (PDPA 2010).
+                </label>
+
+                <button type="submit" class="btn">Hantar Tempahan</button>
+            </form>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Firma Guaman Alexander Chambers. All rights reserved.</p>
+        </footer>
+    </body>
+</html>
