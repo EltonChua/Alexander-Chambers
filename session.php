@@ -13,7 +13,7 @@ if($_SESSION['role'] == 'admin'){
 }
 
 if($_SESSION['role'] == 'pelanggan'){
-    header('Location: pelanggan.php');
+    header('Location: main.php');
     exit();
 }
 ?>

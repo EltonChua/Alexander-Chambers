@@ -1,6 +1,43 @@
 <?php
 session_start();
 include 'dbcon.php';
+
+if(!isset($_POST['submit'])){
+    $username = $_POST['username'];
+    $password = $_POST['password'];
+}
+
+$pelangganQuery = "SELECT * FROM pelanggan WHERE username='$username' AND password='$password'";
+$pelangganResult = mysqli_query($conn, $pelangganQuery);
+
+//Check Admin
+$adminQuery = "SELECT * FROM admin WHERE username='$username' AND password='$password'";
+$adminResult = mysqli_query($conn, $adminQuery);
+
+if(mysqli_num_rows($adminResult) > 0){
+    $_SESSION['role'] = 'admin';
+    header('Location: admin.php');
+    exit();
+}
+
+if(mysqli_num_rows($pelangganResult) > 0){
+    $_SESSION['role'] = 'pelanggan';
+    header('Location: main.php');
+    exit();
+}
+
+    echo "<script>
+            alert('Username atau kata laluan salah!');
+            window.location.href = 'login.php';
+          </script>";
+    exit();
+
+} else {
+    // Prevent direct access to this PHP file without submitting the form
+    header('Location: login.php');
+    exit();
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
