@@ -4,7 +4,7 @@ include 'dbcon.php';
 
 //Form submission process
 if (isset($_POST['submit'])) {
-    $username = $_POST['username'];
+    $username = $_POST['email'];
     $password = $_POST['password'];
 
     $pelangganQuery = "SELECT * FROM users WHERE email = '$username' AND password = '$password'";
