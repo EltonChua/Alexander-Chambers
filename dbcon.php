@@ -2,7 +2,7 @@
 $servername = "127.0.0.1";
 $username = "root";
 $password = "";
-$dbname = "firma";
+$dbname = "firma_guaman";
 
 // Create Connection
 $conn = mysqli_connect($servername, $username, $password, $dbname);
@@ -12,6 +12,8 @@ if(!$conn){
     die("Connection failed: " . mysqli_connect_error());
 }
 
-$tajuk_sistem = "E-Janji Temu Firma Guaman Alexander Chambers";
+$tittle = "E-Janji Temu Firma Guaman Alexander Chambers";
+$nama_sistem = "E-j";
+$footer = "Hak Cipta"
 
 ?>

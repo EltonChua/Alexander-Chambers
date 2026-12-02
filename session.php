@@ -7,13 +7,3 @@ if(!isset($_SESSION['role'])){
     exit();
 }
 
-if($_SESSION['role'] == 'admin'){
-    header('Location: admin.php');
-    exit();
-}
-
-if($_SESSION['role'] == 'pelanggan'){
-    header('Location: main.php');
-    exit();
-}
-?>

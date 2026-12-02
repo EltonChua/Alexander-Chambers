@@ -23,23 +23,23 @@ include 'dbcon.php';
                 <h2>Sign Up</h2>
                 <div class="form-group">
                     <label for="username">Full Name:</label>
-                    <input type="text" id="username" name="username" required>
+                    <input type="text" placeholder="John" id="username" name="username" required>
                 </div>
                 <div class="form-group">
                     <label for="email">Email:</label>
-                    <input type="email" id="email" name="email" required>
+                    <input type="email" placeholder="example@gmail.com" id="email" name="email" required>
                 </div>
                 <div class="form-group">
                     <label for="phone">Phone Number:</label>
-                    <input type="tel" id="phone" name="phone" required>
+                    <input type="tel" placeholder="012-3456789" id="phone" name="phone" required>
                 </div>
                 <div class="form-group">
                     <label for="password">Password:</label>
-                    <input type="password" id="password" name="password" required>
+                    <input type="password" placeholder="123456789 id="password" name="password" required>
                 </div>
                 <div class="form-group">
                     <label for="confirm-password">Confirm Password:</label>
-                    <input type="password" id="confirm-password" name="confirm-password" required>
+                    <input type="password" placeholder="123456789 id="confirm-password" name="confirm-password" required>
                 </div>
                 <button type="submit" class="btn">Sign Up</button>
             </form>
