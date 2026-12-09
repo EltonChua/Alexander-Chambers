@@ -33,38 +33,34 @@ include 'dbcon.php';
                             <tr>
                                 <th>Kod Pelanggan</th>
                                 <th>Nama Pelanggan</th>
-                                <th>Tel. Pelanggan</th>
+                                <th>Tel Pelanggan</th>
                                 <th>Kad Pengenalan</th>
-                                <th>Kod Peguam</th>
-                                <th>Nama Peguam</th>
-                                <th>Tel. Peguam</th>
-                                <th>Masa</th>
-                                <th>Tarikh</th>
+                                <th>Tindakan</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>C001</td>
-                                <td>Alfred</td>
-                                <td>012-345 6789</td>
-                                <td>000912-07-0342</td>
-                                <td>P001</td>
-                                <td>Kai</td>
-                                <td>013-333 3334</td>
-                                <td>08:00</td>
-                                <td>16/09/2026</td>
-                            </tr>
-                            <tr>
-                                <td>C002</td>
-                                <td>Ray</td>
-                                <td>019-999 9999</td>
-                                <td>951007-08-0543</td>
-                                <td>P002</td>
-                                <td>Ming</td>
-                                <td>012-222 2222</td>
-                                <td>21:20</td>
-                                <td>20/09/2026</td>
-                            </tr>
+                            <?php
+                            $sql = "SELECT * FROM pelanggan ORDER BY Kod_Pelanggan ASC";
+                            $result = mysqli_query($conn, $sql);
+
+                            if ($result && mysqli_num_rows($result) > 0) {
+                                while ($row = mysqli_fetch_assoc($result)) {
+                                    $kodPelanggan = urlencode($row['Kod_Pelanggan'] ?? '');
+                                    echo "<tr>";
+                                    echo "<td>" . htmlspecialchars($row['Kod_Pelanggan'] ?? '') . "</td>";
+                                    echo "<td>" . htmlspecialchars($row['Nama_Pelanggan'] ?? '') . "</td>";
+                                    echo "<td>" . htmlspecialchars($row['Tel_Pelanggan'] ?? '') . "</td>";
+                                    echo "<td>" . htmlspecialchars($row['Kad_Pengenalan'] ?? '') . "</td>";
+                                    echo "<td>
+                                            <a href='update.php?Kod_Pelanggan={$kodPelanggan}'>Kemas Kini</a> | 
+                                            <a href='delete.php?Kod_Pelanggan={$kodPelanggan}' onclick=\"return confirm('Adakah anda pasti untuk memadam rekod ini?');\">Padam</a>
+                                          </td>";
+                                    echo "</tr>";
+                                }
+                            } else {
+                                echo "<tr><td colspan='5'>Tiada Data Pelanggan</td></tr>";
+                            }
+                            ?>
                         </tbody>
                     </table>
                 </div>
