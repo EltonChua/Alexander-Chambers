@@ -2,20 +2,20 @@
 session_start();
 include 'dbcon.php';
 
-// Form submission process
+// Proses pendaftaran akaun
 if (isset($_POST['submit'])) {
     $full_name = mysqli_real_escape_string($conn, $_POST['full_name']);
     $email     = mysqli_real_escape_string($conn, $_POST['email']);
     $password  = mysqli_real_escape_string($conn, $_POST['password']);
 
-    // 1. Check if email already exists
+    // 1. Semak jika e-mel telah wujud
     $checkEmailQuery = "SELECT * FROM users WHERE email = '$email'";
     $checkResult = mysqli_query($conn, $checkEmailQuery);
 
     if (mysqli_num_rows($checkResult) > 0) {
-        echo "<script>alert('Emel telah berdaftar. Sila guna emel lain.'); window.location.href='signup.php';</script>";
+        echo "<script>alert('E-mel telah berdaftar. Sila guna e-mel lain.'); window.location.href='signup.php';</script>";
     } else {
-        // 2. Insert into users table using ONLY the columns that exist in your screenshot
+        // 2. Masukkan maklumat ke dalam jadual users
         $insertQuery = "INSERT INTO users (full_name, email, password) 
                         VALUES ('$full_name', '$email', '$password')";
         
@@ -29,41 +29,44 @@ if (isset($_POST['submit'])) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
     <head>
-        <title>Firma Guaman Alexander Chambers</title>
+        <title>Daftar Akaun - Firma Guaman Alexander Chambers</title>
         <meta charset="UTF-8"> 
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="css/signup.css">
+        <link rel="stylesheet" href="css/signup.css?v=2">
     </head>
     <body>
         <header>
             <nav>
-                <h1 class="logo">
-                    <a href="index.php" class="logo">Firma Guaman Alexander Chambers</a>
-                </h1>
+                <a href="index.php" class="logo-link">
+                    <img src="images/logo.png" alt="Logo Firma Guaman Alexander Chambers" class="logo-img">
+                </a>
             </nav>
         </header>
         <main class="main-content">
             <form class="signup-form" action="" method="POST">
-                <h2>Sign Up</h2>
+                <h2>Daftar Akaun</h2>
                 <div class="form-group">
-                    <label for="full_name">Full Name:</label>
-                    <input type="text" placeholder="John" id="full_name" name="full_name" required>
+                    <label for="full_name">Nama Penuh:</label>
+                    <input type="text" placeholder="Contoh: Ahmad bin Ali" id="full_name" name="full_name" required>
                 </div>
                 <div class="form-group">
-                    <label for="email">Email:</label>
-                    <input type="email" placeholder="example@gmail.com" id="email" name="email" required>
+                    <label for="email">E-mel:</label>
+                    <input type="email" placeholder="contoh@gmail.com" id="email" name="email" required>
                 </div>
                 <div class="form-group">
-                    <label for="password">Password:</label>
-                    <input type="password" placeholder="123456789" id="password" name="password" required>
+                    <label for="password">Kata Laluan:</label>
+                    <input type="password" placeholder="Masukkan kata laluan" id="password" name="password" required>
                 </div>
-                <button type="submit" name="submit" class="btn">Sign Up</button>
+                <div class="signup-link">
+                    <a href="login.php">Sudah mempunyai akaun? Log Masuk</a>
+                </div>
+                <button type="submit" name="submit" class="btn">Daftar Akaun</button>
             </form>
         </main>
         <footer>
-            <p>&copy; 2023 Firma Guaman Alexander Chambers. All rights reserved.</p>
+            <p>&copy; 2026 Firma Guaman Alexander Chambers. Hak cipta terpelihara.</p>
         </footer>
     </body>
 </html>

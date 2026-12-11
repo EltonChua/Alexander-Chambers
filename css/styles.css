@@ -18,37 +18,51 @@ body {
     flex-direction: column;
 }
 
-/*header styles*/
+/* Header styles */
 header {
     width: 100%;
-    height: 60px;             
+    height: 82px;             
     background-color: #1e293b;
     color: #fff;
     padding: 0;               
     display: flex;
     align-items: center;      
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
 }
 
-/*nav styles*/
+/* Nav styles */
 nav {   
     width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 0 32px;
 }
 
-/*logo styles*/
-.logo {
-    font-size: 1.25rem;
-    font-weight: 600;
-    letter-spacing: 0.3px;
+/* Logo styles */
+.logo-link {
+    display: flex;
+    align-items: center;
     text-decoration: none;
-    color: #fff;
+    transition: opacity 0.2s ease;
 }
 
-/*main content styles*/
+.logo-link:hover {
+    opacity: 0.9;
+}
+
+.logo-img {
+    height: 58px;
+    max-height: 58px;
+    width: auto;
+    max-width: 280px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Main content styles */
 main {
     flex: 1;
     padding: 40px 20px;
@@ -122,16 +136,6 @@ main {
     background-color: #e2e8f0;  /* Placeholder background before images load */
     border: 1px solid #cbd5e1;
     display: block;
-}
-
-/* Stack images vertically on mobile phones */
-@media (max-width: 650px) {
-    .hero-pictures {
-        grid-template-columns: 1fr;
-    }
-    .hero-img {
-        height: 200px;
-    }
 }
 
 /* 3 Trust Pillars */
@@ -211,39 +215,6 @@ main {
     line-height: 1.55;
 }
 
-/* Mobile & Tablet Responsiveness */
-@media (max-width: 850px) {
-    .services-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 650px) {
-    .hero-section, .services-section {
-        padding: 28px 20px;
-    }
-    .about-text {
-        text-align: left;
-    }
-    .trust-pillars, .services-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-/*button styles*/
-button {
-    background-color: #007BFF;
-    color: #fff;
-    border: none;
-    text-align: center;
-    padding: 10px 20px;
-    margin: 5px;
-    cursor: pointer;
-    border-radius: 5px;
-    transition: 0.3s ease;
-}
-
 /* Main buttons */
 .btn, button {
     display: inline-block;
@@ -257,32 +228,28 @@ button {
     font-size: 1rem;
     cursor: pointer;
     border-radius: 5px;
-    transition: 0.3s ease;
+    transition: background-color 0.3s ease;
 }
 
 .btn:hover, button:hover {
     background-color: #0056b3;
 }
 
-/* Smaller header button */
+/* Header Login button */
 .login-btn {
     display: inline-block;
     background-color: #007BFF;
     color: #fff;
     text-decoration: none;
-    padding: 6px 14px;
+    padding: 8px 18px;
     margin: 0;
-    font-size: 0.875rem;
-    border-radius: 4px;
-    transition: 0.3s ease;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
 }
 
 .login-btn:hover {
-    background-color: #0056b3;
-}
-
-
-button:hover {
     background-color: #0056b3;
 }
 
@@ -293,4 +260,33 @@ footer {
     text-align: center;
     padding: 16px 30px;
     font-size: 0.85rem;
+}
+
+/* Mobile & Tablet Responsiveness */
+@media (max-width: 850px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    nav {
+        padding: 0 20px;
+    }
+    .logo-img {
+        height: 46px;
+        max-height: 46px;
+    }
+    .hero-section, .services-section {
+        padding: 28px 20px;
+    }
+    .about-text {
+        text-align: left;
+    }
+    .hero-pictures, .trust-pillars, .services-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero-img {
+        height: 200px;
+    }
 }

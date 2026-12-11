@@ -8,14 +8,14 @@ include 'dbcon.php';
         <title>Pengesahan Tempahan - Firma Guaman Alexander Chambers</title>
         <meta charset="UTF-8"> 
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="css/confirmation.css">
+        <link rel="stylesheet" href="css/confirmation.css?v=2">
     </head>
     <body>
         <header>
             <nav>
-                <h1 class="logo">
-                    <a href="main.php" class="logo">Firma Guaman Alexander Chambers</a>
-                </h1>
+                <a href="main.php" class="logo-link">
+                    <img src="images/logo.png" alt="Logo Firma Guaman Alexander Chambers" class="logo-img">
+                </a>
                 <a href="main.php" class="nav-btn">Laman Utama</a>
             </nav>
         </header>
@@ -28,13 +28,13 @@ include 'dbcon.php';
                     <p>Sila simpan maklumat rujukan di bawah untuk menyemak status janji temu anda.</p>
                 </div>
 
-                <!-- Auto-generated Kod Pelanggan / Reference ID -->
+                <!-- Kod Pelanggan / No. Rujukan Dijana Automatik -->
                 <div class="ref-box">
                     <span>No. Rujukan / Kod Pelanggan:</span>
                     <strong id="ref-id">C006</strong>
                 </div>
 
-                <!-- Appointment Summary Table (Matched to PELANGGAN, PEGUAM & TEMUJANJI) -->
+                <!-- Ringkasan Temujanji -->
                 <div class="details-list">
                     <div class="detail-row">
                         <span class="label">Nama Pelanggan:</span>
@@ -62,7 +62,7 @@ include 'dbcon.php';
                     </div>
                 </div>
 
-                <!-- Action Buttons (Hidden when printing) -->
+                <!-- Butang Tindakan (Disembunyikan semasa mencetak) -->
                 <div class="receipt-actions no-print">
                     <button onclick="window.print()" class="btn btn-outline">Cetak / Simpan Resit (PDF)</button>
                     <a href="status.php" class="btn">Semak Status Janji Temu</a>
@@ -72,14 +72,12 @@ include 'dbcon.php';
         </main>
 
         <footer class="no-print">
-            <p>&copy; 2026 Firma Guaman Alexander Chambers. All rights reserved.</p>
+            <p>&copy; 2026 Firma Guaman Alexander Chambers. Hak cipta terpelihara.</p>
         </footer>
 
         <script>
-            // 1. Read submitted data from URL parameters (matching appointment.html input names)
             const params = new URLSearchParams(window.location.search);
 
-            // 2. Map Kod_Peguam to Nama_Peguam from PEGUAM table
             const peguamList = {
                 P001: "P001 - Kai (0123333334)",
                 P002: "P002 - Ivan (0134812162)",
@@ -89,13 +87,11 @@ include 'dbcon.php';
                 P006: "P006 - Lee (0151015202)"
             };
 
-            // 3. Generate Kod_Pelanggan (C006 onwards, since C001-C005 already exist in your table)
             const existingBookings = JSON.parse(localStorage.getItem('ac_bookings') || '[]');
             const nextClientNum = String(6 + existingBookings.length).padStart(3, '0');
             const kodPelanggan = `C${nextClientNum}`;
             document.getElementById('ref-id').textContent = kodPelanggan;
 
-            // 4. Populate the receipt fields using your exact column parameter names
             const namaPelanggan = params.get('Nama_Pelanggan') || 'Tetamu';
             const kadPengenalan = params.get('Kad_Pengenalan') || '-';
             const telPelanggan = params.get('Tel_Pelanggan') || '-';
@@ -110,7 +106,6 @@ include 'dbcon.php';
             document.getElementById('disp-date').textContent = tarikh;
             document.getElementById('disp-time').textContent = masa !== '-' ? `Jam ${masa}` : '-';
 
-            // 5. Save booking to browser localStorage so status.html can look it up later
             if (params.has('Nama_Pelanggan')) {
                 existingBookings.push({
                     Kod_Pelanggan: kodPelanggan,

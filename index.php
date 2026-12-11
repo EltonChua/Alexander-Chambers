@@ -3,26 +3,25 @@ session_start();
 include 'dbcon.php';
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="ms">
     <head>
         <title>Firma Guaman Alexander Chambers</title>
         <meta charset="UTF-8"> 
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="css/styles.css">
+        <link rel="stylesheet" href="css/styles.css?v=3">
     </head>
     <body>
         <header>
             <nav>
-                <h1 class="logo">
-                    <a href="index.php" class="logo">Firma Guaman Alexander Chambers</a>
-                </h1>
-                <!-- Styled directly as a link so the whole button is clickable -->
-                <a href="login.php" id="login" class="login-btn">Login</a>
+                <a href="index.php" class="logo-link">
+                    <img src="images/logo.png" alt="Logo Firma Guaman Alexander Chambers" class="logo-img">
+                </a>
+                <a href="login.php" id="login" class="login-btn">Log Masuk</a>
             </nav>
         </header>
-        <main>`
+        <main>
             <div class="home-container">
-                <!-- Section 1: Hero & Detailed About Us -->
+                <!-- Seksyen 1: Utama & Mengenai Kami -->
                 <section class="hero-section">
                     <span class="hero-badge">Firma Guaman Berdaftar • Kuala Lumpur & Selangor</span>
                     <h2>Penyelesaian Undang-Undang yang Jelas, Adil, dan Berintegriti</h2>
@@ -39,13 +38,13 @@ include 'dbcon.php';
                         </p>
                     </div>
 
-                    <!-- 2 Picture Section -->
+                    <!-- Seksyen 2 Gambar -->
                     <div class="hero-pictures">
                         <img src="images/office.jpg" alt="Pejabat Firma Guaman Alexander Chambers" class="hero-img">
                         <img src="images/meeting.jpg" alt="Mesyuarat Bersama Peguam" class="hero-img">
                     </div>
 
-                    <!-- 3 Trust Highlights -->
+                    <!-- 3 Kelebihan Utama -->
                     <div class="trust-pillars">
                         <div class="pillar">
                             <strong>Kerahsiaan Terjamin</strong>
@@ -62,7 +61,7 @@ include 'dbcon.php';
                     </div>
                 </section>
 
-                <!-- Section 2: Practice Areas Summary -->
+                <!-- Seksyen 2: Ringkasan Bidang Perkhidmatan -->
                 <section class="services-section">
                     <h3>Bidang Perkhidmatan Guaman Kami</h3>
                     <p class="services-subtitle">Pilih bidang berkaitan untuk membuat temujanji konsultasi bersama peguam kami.</p>
@@ -97,7 +96,7 @@ include 'dbcon.php';
             </div>
         </main>
         <footer>
-            <p>&copy; 2023 Firma Guaman Alexander Chambers. All rights reserved.</p>
+            <p>&copy; 2026 Firma Guaman Alexander Chambers. Hak cipta terpelihara.</p>
         </footer>
     </body>
 </html>

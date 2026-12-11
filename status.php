@@ -8,15 +8,15 @@ include 'dbcon.php';
         <title>Status Janji Temu - Firma Guaman Alexander Chambers</title>
         <meta charset="UTF-8"> 
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="css/status.css">
+        <link rel="stylesheet" href="css/status.css?v=2">
     </head>
     <body>
         <header>
             <nav>
-                <h1 class="logo">
-                    <a href="main.php" class="logo">Firma Guaman Alexander Chambers</a>
-                </h1>
-                <a href="main.php" id="logout" class="logout-btn">Log Keluar</a>
+                <a href="main.php" class="logo-link">
+                    <img src="images/logo.png" alt="Logo Firma Guaman Alexander Chambers" class="logo-img">
+                </a>
+                <a href="index.php" id="logout" class="logout-btn">Log Keluar</a>
             </nav>
         </header>
 
@@ -33,8 +33,8 @@ include 'dbcon.php';
                             <tr>
                                 <th>Kod Pelanggan</th>
                                 <th>Nama Pelanggan</th>
-                                <th>Tel Pelanggan</th>
-                                <th>Kad Pengenalan</th>
+                                <th>No. Telefon</th>
+                                <th>No. Kad Pengenalan</th>
                                 <th>Tindakan</th>
                             </tr>
                         </thead>
@@ -72,7 +72,7 @@ include 'dbcon.php';
         </main>
 
         <footer>
-            <p>&copy; 2026 Firma Guaman Alexander Chambers. All rights reserved.</p>
+            <p>&copy; 2026 Firma Guaman Alexander Chambers. Hak cipta terpelihara.</p>
         </footer>
     </body>
 </html>

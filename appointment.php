@@ -8,14 +8,14 @@ include 'dbcon.php';
         <title>Tempah Janji Temu - Firma Guaman Alexander Chambers</title>
         <meta charset="UTF-8"> 
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="css/appointment.css">
+        <link rel="stylesheet" href="css/appointment.css?v=2">
     </head>
     <body>
         <header>
             <nav>
-                <h1 class="logo">
-                    <a href="main.php" class="logo">Firma Guaman Alexander Chambers</a>
-                </h1>
+                <a href="main.php" class="logo-link">
+                    <img src="images/logo.png" alt="Logo Firma Guaman Alexander Chambers" class="logo-img">
+                </a>
                 <a href="index.php" id="logout" class="logout-btn">Log Keluar</a>
             </nav>
         </header>
@@ -27,7 +27,7 @@ include 'dbcon.php';
                     <h2>Tempah Janji Temu</h2>
                 </div>
 
-                <!-- PELANGGAN Table Fields -->
+                <!-- Maklumat Jadual PELANGGAN -->
                 <label for="Nama_Pelanggan">Nama Penuh (Seperti dalam KP)</label>
                 <input type="text" id="Nama_Pelanggan" name="Nama_Pelanggan" placeholder="Contoh: Alfred" required>
 
@@ -37,7 +37,7 @@ include 'dbcon.php';
                 <label for="Tel_Pelanggan">Nombor Telefon</label>
                 <input type="tel" id="Tel_Pelanggan" name="Tel_Pelanggan" placeholder="Contoh: 0123456789" required>
 
-                <!-- PEGUAM Table Options -->
+                <!-- Pilihan Jadual PEGUAM -->
                 <label for="Kod_Peguam">Pilih Peguam</label>
                 <select id="Kod_Peguam" name="Kod_Peguam" required>
                     <option value="">-- Sila Pilih Peguam --</option>
@@ -49,7 +49,7 @@ include 'dbcon.php';
                     <option value="P006">P006 - Lee</option>
                 </select>
 
-                <!-- TEMUJANJI Table Fields -->
+                <!-- Maklumat Jadual TEMUJANJI -->
                 <label for="Tarikh">Tarikh Pilihan</label>
                 <input type="date" id="Tarikh" name="Tarikh" required>
 
@@ -75,7 +75,7 @@ include 'dbcon.php';
         </main>
 
         <footer>
-            <p>&copy; 2026 Firma Guaman Alexander Chambers. All rights reserved.</p>
+            <p>&copy; 2026 Firma Guaman Alexander Chambers. Hak cipta terpelihara.</p>
         </footer>
     </body>
 </html>

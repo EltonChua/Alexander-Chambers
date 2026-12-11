@@ -21,18 +21,20 @@ body {
 /*header styles*/
 header {
     width: 100%;
-    height: 60px;             
+    height: 82px;             
     background-color: #1e293b;
     color: #fff;
     padding: 0;               
     display: flex;
     align-items: center;      
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
 }
 
 /*nav styles*/
 nav {   
     width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -40,12 +42,24 @@ nav {
 }
 
 /*logo styles*/
-.logo {
-    font-size: 1.25rem;
-    font-weight: 600;
-    letter-spacing: 0.3px;
+.logo-link {
+    display: flex;
+    align-items: center;
     text-decoration: none;
-    color: #fff;
+    transition: opacity 0.2s ease;
+}
+
+.logo-link:hover {
+    opacity: 0.9;
+}
+
+.logo-img {
+    height: 58px;
+    max-height: 58px;
+    width: auto;
+    max-width: 280px;
+    object-fit: contain;
+    display: block;
 }
 
 /*main content styles*/
@@ -77,10 +91,10 @@ button {
     color: #ffffff;
     text-decoration: none;    
     border: none;             
-    padding: 6px 14px;
-    font-size: 0.875rem;
+    padding: 8px 18px;
+    font-size: 0.9rem;
     font-weight: 500;
-    border-radius: 4px;
+    border-radius: 5px;
     cursor: pointer;
     transition: background-color 0.2s ease;
 }
@@ -89,7 +103,6 @@ button {
     background-color: #0056b3; 
     color: #ffffff;
 }
-
 
 /* Main buttons */
 .btn, button {
@@ -117,19 +130,15 @@ button {
     background-color: #007BFF;
     color: #fff;
     text-decoration: none;
-    padding: 6px 14px;
+    padding: 8px 18px;
     margin: 0;
-    font-size: 0.875rem;
-    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 5px;
     transition: 0.3s ease;
 }
 
 .login-btn:hover {
-    background-color: #0056b3;
-}
-
-
-button:hover {
     background-color: #0056b3;
 }
 
@@ -140,4 +149,14 @@ footer {
     text-align: center;
     padding: 16px 30px;
     font-size: 0.85rem;
+}
+
+@media (max-width: 650px) {
+    nav {
+        padding: 0 20px;
+    }
+    .logo-img {
+        height: 46px;
+        max-height: 46px;
+    }
 }
