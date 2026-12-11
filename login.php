@@ -27,7 +27,7 @@ if (isset($_POST['submit'])) {
         $_SESSION['Admin'] = $adminData['username'];
         $_SESSION['idAdmin'] = $adminData['admin_id'];
 
-        echo "<script>alert('Selamat Datang, " . $_SESSION['Admin'] . "!'); window.location.href='admin.php';</script>";
+        echo "<script>alert('Selamat Datang, " . $_SESSION['Admin'] . "!'); window.location.href='main.php';</script>";
 
     } else {
         echo "<script>alert('Pengguna Tidak Sah. E-mel atau Kata Laluan salah.'); window.location.href='login.php';</script>";

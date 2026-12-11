@@ -62,6 +62,30 @@ nav {
     display: block;
 }
 
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-home-btn {
+    display: inline-block;
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid #64748b;
+    text-decoration: none;
+    padding: 7px 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 5px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-home-btn:hover {
+    background-color: #334155;
+    border-color: #94a3b8;
+}
+
 /* Main content styles */
 main {
     flex: 1;
@@ -101,6 +125,46 @@ main {
     justify-content: center;
     flex-wrap: wrap;
     gap: 10px;
+}
+
+.divider {
+    border: 0;
+    border-top: 1px solid #e5e7eb;
+    margin: 28px 0 22px 0;
+}
+
+.peguam-section {
+    text-align: left;
+}
+
+.peguam-section h3 {
+    font-size: 1.05rem;
+    color: #1e293b;
+    margin-bottom: 12px;
+}
+
+.peguam-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background-color: #ffffff;
+}
+
+.peguam-table th,
+.peguam-table td {
+    border: 1px solid #e2e8f0;
+    padding: 10px 14px;
+    text-align: left;
+}
+
+.peguam-table th {
+    background-color: #007BFF;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.peguam-table tbody tr:nth-child(even) {
+    background-color: #f8fafc;
 }
 
 /* Header Logout & Login Buttons */
@@ -160,5 +224,9 @@ footer {
     .logo-img {
         height: 46px;
         max-height: 46px;
+    }
+    .nav-home-btn, .logout-btn {
+        padding: 6px 12px;
+        font-size: 0.82rem;
     }
 }

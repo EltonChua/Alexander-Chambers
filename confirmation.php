@@ -1,6 +1,11 @@
 <?php
 session_start();
 include 'dbcon.php';
+
+$fromAdmin = (isset($_GET['from']) && $_GET['from'] === 'admin');
+$backPage = $fromAdmin ? 'admin.php' : 'main.php';
+$backText = $fromAdmin ? 'Panel Pentadbir' : 'Laman Utama';
+$statusPage = $fromAdmin ? 'statusadmin.php?from=admin' : 'status.php';
 ?>
 <!DOCTYPE html>
 <html lang="ms">
@@ -13,10 +18,10 @@ include 'dbcon.php';
     <body>
         <header>
             <nav>
-                <a href="main.php" class="logo-link">
+                <a href="<?php echo $backPage; ?>" class="logo-link">
                     <img src="images/logo.png" alt="Logo Firma Guaman Alexander Chambers" class="logo-img">
                 </a>
-                <a href="main.php" class="nav-btn">Laman Utama</a>
+                <a href="<?php echo $backPage; ?>" class="nav-btn"><?php echo $backText; ?></a>
             </nav>
         </header>
 
@@ -65,8 +70,8 @@ include 'dbcon.php';
                 <!-- Butang Tindakan (Disembunyikan semasa mencetak) -->
                 <div class="receipt-actions no-print">
                     <button onclick="window.print()" class="btn btn-outline">Cetak / Simpan Resit (PDF)</button>
-                    <a href="status.php" class="btn">Semak Status Janji Temu</a>
-                    <a href="main.php" class="btn btn-secondary">Kembali ke Laman Utama</a>
+                    <a href="<?php echo $statusPage; ?>" class="btn">Semak Status Janji Temu</a>
+                    <a href="<?php echo $backPage; ?>" class="btn btn-secondary">Kembali ke <?php echo $backText; ?></a>
                 </div>
             </div>
         </main>

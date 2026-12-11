@@ -35,7 +35,6 @@ include 'dbcon.php';
                                 <th>Nama Pelanggan</th>
                                 <th>No. Telefon</th>
                                 <th>No. Kad Pengenalan</th>
-                                <th>Tindakan</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -51,10 +50,6 @@ include 'dbcon.php';
                                     echo "<td>" . htmlspecialchars($row['Nama_Pelanggan'] ?? '') . "</td>";
                                     echo "<td>" . htmlspecialchars($row['Tel_Pelanggan'] ?? '') . "</td>";
                                     echo "<td>" . htmlspecialchars($row['Kad_Pengenalan'] ?? '') . "</td>";
-                                    echo "<td>
-                                            <a href='update.php?Kod_Pelanggan={$kodPelanggan}'>Kemas Kini</a> | 
-                                            <a href='delete.php?Kod_Pelanggan={$kodPelanggan}' onclick=\"return confirm('Adakah anda pasti untuk memadam rekod ini?');\">Padam</a>
-                                          </td>";
                                     echo "</tr>";
                                 }
                             } else {

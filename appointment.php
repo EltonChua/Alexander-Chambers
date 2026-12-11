@@ -1,6 +1,9 @@
 <?php
 session_start();
 include 'dbcon.php';
+
+$fromAdmin = (isset($_GET['from']) && $_GET['from'] === 'admin');
+$backPage = $fromAdmin ? 'admin.php' : 'main.php';
 ?>
 <!DOCTYPE html>
 <html lang="ms">
@@ -13,17 +16,21 @@ include 'dbcon.php';
     <body>
         <header>
             <nav>
-                <a href="main.php" class="logo-link">
+                <a href="<?php echo $backPage; ?>" class="logo-link">
                     <img src="images/logo.png" alt="Logo Firma Guaman Alexander Chambers" class="logo-img">
                 </a>
-                <a href="index.php" id="logout" class="logout-btn">Log Keluar</a>
+                <a href="logout.php" id="logout" class="logout-btn">Log Keluar</a>
             </nav>
         </header>
 
         <main>
             <form action="confirmation.php" method="GET" class="appointment-form">
+                <?php if ($fromAdmin): ?>
+                    <input type="hidden" name="from" value="admin">
+                <?php endif; ?>
+
                 <div class="form-header">
-                    <a href="main.php" class="back-link">← Kembali</a>
+                    <a href="<?php echo $backPage; ?>" class="back-link">← Kembali</a>
                     <h2>Tempah Janji Temu</h2>
                 </div>
 
