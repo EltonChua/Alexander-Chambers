@@ -16,7 +16,20 @@ include 'dbcon.php';
                 <a href="index.php" class="logo-link">
                     <img src="images/logo.png" alt="Logo Firma Guaman Alexander Chambers" class="logo-img">
                 </a>
-                <a href="login.php" id="login" class="login-btn">Log Masuk</a>
+                <div class="nav-actions">
+                    <div class="settings-dropdown">
+                        <button type="button" class="settings-btn" onclick="toggleSettings()">⚙ Tetapan</button>
+                        <div class="settings-menu" id="settings-menu">
+                            <span class="settings-label">Saiz Tulisan</span>
+                            <div class="font-controls">
+                                <button type="button" onclick="changeFontSize(-1)" title="Kecilkan Tulisan">A-</button>
+                                <button type="button" onclick="changeFontSize(0)" title="Saiz Asal">A</button>
+                                <button type="button" onclick="changeFontSize(1)" title="Besarkan Tulisan">A+</button>
+                            </div>  
+                        </div>
+                    </div>
+                    <a href="login.php" id="login" class="login-btn">Log Masuk</a>
+                </div>
             </nav>
         </header>
         <main>
@@ -98,5 +111,6 @@ include 'dbcon.php';
         <footer>
             <p>&copy; 2026 Firma Guaman Alexander Chambers. Hak cipta terpelihara.</p>
         </footer>
+        <script src="js/fontsize.js"></script>
     </body>
 </html>

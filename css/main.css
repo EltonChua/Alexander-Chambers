@@ -276,7 +276,7 @@ footer {
         max-height: 46px;
     }
     .settings-btn, .nav-admin-btn, .logout-btn {
-        padding: 6px 10px;
-        font-size: 0.8rem;
+        padding: 6px 12px;
+        font-size: 0.82rem;
     }
 }

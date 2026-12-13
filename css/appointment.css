@@ -60,6 +60,96 @@ nav {
     display: block;
 }
 
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Settings Dropdown */
+.settings-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.settings-btn {
+    width: auto;
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid #64748b;
+    padding: 7px 14px;
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.settings-btn:hover {
+    background-color: #334155;
+    border-color: #94a3b8;
+}
+
+.settings-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    background-color: #ffffff;
+    min-width: 175px;
+    padding: 12px 14px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    z-index: 1000;
+    text-align: left;
+}
+
+.settings-menu.show {
+    display: block;
+}
+
+.settings-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+.font-controls {
+    display: flex;
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.font-controls button {
+    flex: 1;
+    width: auto;
+    background-color: #f8fafc;
+    color: #1e293b;
+    border: none;
+    border-right: 1px solid #cbd5e1;
+    padding: 6px 0;
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    border-radius: 0;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.font-controls button:last-child {
+    border-right: none;
+}
+
+.font-controls button:hover {
+    background-color: #e2e8f0;
+}
+
 /* Header Logout Button */
 .logout-btn {
     display: inline-block;
@@ -232,6 +322,10 @@ main {
     .logo-img {
         height: 46px;
         max-height: 46px;
+    }
+    .settings-btn, .logout-btn {
+        padding: 6px 12px;
+        font-size: 0.82rem;
     }
     main {
         padding: 16px;
