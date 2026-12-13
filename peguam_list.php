@@ -8,7 +8,7 @@ include 'dbcon.php';
         <title>Status Janji Temu - Firma Guaman Alexander Chambers</title>
         <meta charset="UTF-8"> 
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="css/status.css?v=2">
+        <link rel="stylesheet" href="css/status.css?v=3">
     </head>
     <body>
         <header>
@@ -37,8 +37,34 @@ include 'dbcon.php';
             <div class="status-card">
                 <div class="status-header">
                     <a href="main.php" class="back-link">← Kembali</a>
-                    <h2>Semakan Senarai Peguam Bertugas</h2>
+                    <h2>Urus Senarai Peguam Bertugas</h2>
                 </div>
+
+                <form method="GET" action="" class="search-box">
+                    <input type="text" name="search" placeholder="Cari Peguam..." value="<?php echo isset($_GET['search']) ? htmlspecialchars($_GET['search']) : ''; ?>">
+                    <?php
+
+                    $fromAdmin = (isset($_GET['from']) && $_GET['from'] === 'admin');
+                    $backPage = $fromAdmin ? 'admin.php' : 'main.php';
+                    $resetUrl = $fromAdmin ? 'peguam_list.php?from=admin' : 'peguam_list.php';
+
+                    $search = isset($_GET['search']) ? trim($_GET['search']) : '';
+
+                    if ($search !== '') {
+                        $safeSearch = mysqli_real_escape_string($conn, $search);
+                        $sql = "SELECT * FROM peguam 
+                                WHERE Kod_Peguam LIKE '%$safeSearch%' 
+                                OR Nama_Peguam LIKE '%$safeSearch%' 
+                                OR Tel_Peguam LIKE '%$safeSearch%'
+                                ORDER BY Kod_Peguam ASC";
+                    } else {
+                        $sql = "SELECT * FROM peguam ORDER BY Kod_Peguam ASC";
+                    }
+
+                    $result = mysqli_query($conn, $sql);
+                    ?>
+                    <button type="submit">Cari</button>
+                </form>    
 
                 <div class="table-wrapper">
                     <table id="appointment-status" class="status-table">
@@ -52,8 +78,6 @@ include 'dbcon.php';
                         </thead>
                         <tbody>
                             <?php
-                            $sql = "SELECT * FROM peguam ORDER BY Kod_Peguam ASC";
-                            $result = mysqli_query($conn, $sql);
 
                             if ($result && mysqli_num_rows($result) > 0) {
                                 while ($row = mysqli_fetch_assoc($result)) {

@@ -1,6 +1,6 @@
 <?php
 
 if(!isset($_SESSION['role'])){
-    header('Location: index.php');
+    header('Location: admin.php');
     exit();
 }

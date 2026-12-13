@@ -56,8 +56,8 @@ if (isset($_SESSION['idAdmin'])) {
             <h2>Selamat Datang, <?php echo $namaAdmin; ?>!</h2>
             <p>Ini adalah halaman pentadbir untuk Firma Guaman Alexander Chambers.</p>
             <div class="admin-actions">
-                <a href="peguam_list.php?from=admin" class="btn">Semak Senarai Peguam Bertugas</a>
-                <a href="statusadmin.php?from=admin" class="btn">Semak Status Janji Temu</a>
+                <a href="peguam_list.php?from=admin" class="btn">Urus Senarai Peguam Bertugas</a>
+                <a href="statusadmin.php?from=admin" class="btn">Urus Janji Temu</a>
             </div>
         </div>
     </main>

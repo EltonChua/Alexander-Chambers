@@ -78,7 +78,7 @@ $statusPage = $fromAdmin ? 'statusadmin.php?from=admin' : 'status.php';
                     </div>
                 </div>
 
-                <!-- Butang Tindakan (Disembunyikan semasa mencetak) -->
+                <!-- Butang Tindakan -->
                 <div class="receipt-actions no-print">
                     <button onclick="window.print()" class="btn btn-outline">Cetak / Simpan Resit (PDF)</button>
                     <a href="<?php echo $statusPage; ?>" class="btn">Semak Status Janji Temu</a>

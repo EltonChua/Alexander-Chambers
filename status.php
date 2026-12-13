@@ -8,7 +8,7 @@ include 'dbcon.php';
         <title>Status Janji Temu - Firma Guaman Alexander Chambers</title>
         <meta charset="UTF-8"> 
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="css/status.css?v=2">
+        <link rel="stylesheet" href="css/status.css?v=3">
     </head>
     <body>
         <header>
@@ -40,6 +40,29 @@ include 'dbcon.php';
                     <h2>Semakan Status Janji Temu</h2>
                 </div>
 
+                <form method="GET" action="" class="search-box">
+                    <input type="text" name="search" placeholder="Cari Status Janji Temu..." value="<?php echo isset($_GET['search']) ? htmlspecialchars($_GET['search']) : ''; ?>">
+                    <?php
+
+                    $search = isset($_GET['search']) ? trim($_GET['search']) : '';
+
+                    if ($search !== '') {
+                        $safeSearch = mysqli_real_escape_string($conn, $search);
+                        $sql = "SELECT * FROM pelanggan 
+                                WHERE Kod_Pelanggan LIKE '%$safeSearch%' 
+                                OR Nama_Pelanggan LIKE '%$safeSearch%' 
+                                OR Tel_Pelanggan LIKE '%$safeSearch%'
+                                OR Kad_Pengenalan LIKE '%$safeSearch%'
+                                ORDER BY Kod_Pelanggan ASC";
+                    } else {
+                        $sql = "SELECT * FROM pelanggan ORDER BY Kod_Pelanggan ASC";
+                    }
+
+                    $result = mysqli_query($conn, $sql);
+                    ?>
+                    <button type="submit">Cari</button>
+                </form>
+
                 <div class="table-wrapper">
                     <table id="appointment-status" class="status-table">
                         <thead>
@@ -52,8 +75,6 @@ include 'dbcon.php';
                         </thead>
                         <tbody>
                             <?php
-                            $sql = "SELECT * FROM pelanggan ORDER BY Kod_Pelanggan ASC";
-                            $result = mysqli_query($conn, $sql);
 
                             if ($result && mysqli_num_rows($result) > 0) {
                                 while ($row = mysqli_fetch_assoc($result)) {

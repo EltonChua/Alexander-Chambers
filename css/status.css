@@ -181,6 +181,65 @@ nav {
     gap: 25px;
 }
 
+/* Search Bar Design */
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    background-color: #f8fafc;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.search-box input[type="text"] {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: #1f2937;
+    background-color: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-box input[type="text"]::placeholder {
+    color: #94a3b8;
+}
+
+.search-box input[type="text"]:focus {
+    outline: none;
+    border-color: #007BFF;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+.search-box button[type="submit"],
+.search-box .btn-reset {
+    margin: 0;
+    padding: 10px 20px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.search-box button[type="submit"] {
+    background-color: #007BFF;
+}
+
+.search-box button[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
 /* Card & Header */
 .status-card {
     background-color: #ffffff;
@@ -351,6 +410,11 @@ footer {
     }
     .search-box {
         flex-direction: column;
+        align-items: stretch;
+    }
+    .search-box button[type="submit"],
+    .search-box .btn-reset {
+        width: 100%;
     }
 }
 
